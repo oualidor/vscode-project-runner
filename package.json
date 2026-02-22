@@ -1,0 +1,45 @@
+{
+    "name": "project-runner",
+    "displayName": "Easy Project Runner",
+    "description": "Automatically detects frameworks in your project (Laravel, Next.js, React, NestJS) and prepares launch.json configs for debugging and dev.",
+    "version": "0.1.0",
+    "publisher": "oualidkhial",
+    "engines": {
+        "vscode": "^1.88.0"
+    },
+    "icon": "media/icon.png",
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "project-runner.generateLaunchConfigs",
+                "title": "Project Runner: Generate Launch Configs"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run build",
+        "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+        "watch": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --watch",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/node": "^20.5.1",
+        "@types/vscode": "^1.88.0",
+        "@vscode/test-electron": "^2.3.9",
+        "typescript": "^5.2.2",
+        "esbuild": "^0.20.0"
+    },
+    "dependencies": {},
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/oualidor/vscode-project-runner"
+    },
+    "license": "MIT"
+}
